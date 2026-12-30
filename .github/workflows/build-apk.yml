@@ -1,4 +1,4 @@
-name: Build Orb Range APK
+name: Build Orb Range
 
 on:
   workflow_dispatch:
@@ -20,15 +20,15 @@ jobs:
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
 
-      - name: Build APK
+      - name: Prepare game files
         run: |
-          mkdir -p app/src/main/assets
-          cp index.html app/src/main/assets/
-          cp manifest.json app/src/main/assets/
-          echo "Game files copied successfully"
+          mkdir -p output
+          cp index.html output/
+          cp manifest.json output/
+          cp preview.webp output/ 2>/dev/null || true
 
       - name: Upload game files
         uses: actions/upload-artifact@v4
         with:
-          name: Orb-Range-Game-Files
-          path: app/src/main/assets/
+          name: Orb-Range-Files
+          path: output/
